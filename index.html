@@ -1,0 +1,3318 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL SHORTS NICHE & HOOK GENERATOR — AI Content Strategy SaaS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN SYSTEM (DARK MODE SAAS - ELECTRIC BLUE & VIOLET)
+       ========================================================================== */
+    :root {
+      --bg-primary: #090b10;
+      --bg-surface: #111520;
+      --bg-card: #181e2e;
+      --bg-card-hover: #1e2538;
+      --bg-input: #0d111a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.6);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-violet: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #06b6d4;
+      --sidebar-width: 265px;
+      --header-height: 70px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
+      --shadow-glow: 0 0 24px rgba(99, 102, 241, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283149;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4769;
+    }
+
+    /* ==========================================================================
+       LAYOUT SHELL: SIDEBAR + MAIN AREA
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-brand {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      background: linear-gradient(to right, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--accent-violet);
+      font-weight: 600;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 12px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.16) 0%, rgba(139, 92, 246, 0.12) 100%);
+      color: #fff;
+      font-weight: 600;
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Mobile Backdrop */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 40;
+    }
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    /* Main Content Wrapper */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Header Bar (Global Market Mode + AI Status) */
+    .topbar {
+      min-height: var(--header-height);
+      background-color: rgba(17, 21, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .page-title-group h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .page-title-group p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .global-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .control-pill label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .control-pill select,
+    .control-pill input {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .control-pill select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .control-pill input {
+      width: 110px;
+      border-bottom: 1px solid var(--accent-blue);
+      cursor: text;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .status-badge.demo {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.live {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      padding: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       UI COMPONENTS: CARDS, FORMS, BUTTONS, BADGES, PROGRESS BARS
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input, .select, .textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+    .badge-violet { background: rgba(139, 92, 246, 0.16); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.25); }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.25); }
+    .badge-rose { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.25); }
+
+    /* Disclaimer Banner */
+    .ai-disclaimer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Progress / Score Bars */
+    .score-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .score-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .score-bar-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent-gradient);
+      transition: width 0.5s ease;
+    }
+
+    /* Circular Score Indicator */
+    .score-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .score-ring-inner {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    /* Hashtag Chips */
+    .hashtag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .hashtag-chip {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .hashtag-chip:hover {
+      background: rgba(59, 130, 246, 0.25);
+      color: #fff;
+    }
+
+    /* Loading Overlay / Spinner */
+    .loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid rgba(139, 92, 246, 0.2);
+      border-top-color: var(--accent-blue);
+      border-right-color: var(--accent-violet);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .empty-state-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      max-width: 460px;
+      margin: 0 auto 18px;
+      font-size: 13px;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--accent-blue);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideInRight 0.25s ease;
+    }
+
+    .toast.success { border-left-color: var(--success); }
+    .toast.warning { border-left-color: var(--warning); }
+    .toast.error { border-left-color: var(--danger); }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Custom Modal (No browser alert/confirm) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Scene Breakdown Timeline */
+    .scene-step {
+      display: flex;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .scene-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 4px 8px;
+      border-radius: 6px;
+      height: fit-content;
+      white-space: nowrap;
+    }
+
+    /* Code block styling for docs */
+    pre.code-block {
+      background: #07090e;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .workspace {
+        padding: 16px;
+      }
+      .topbar {
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- ========================================================================
+       SIDEBAR NAVIGATION (EXACT ORDER AS REQUESTED)
+       ======================================================================== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>GLOBAL SHORTS</h1>
+        <span>NICHE & HOOK ENGINE</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-section-label">Workspace</div>
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+
+      <div class="nav-section-label">AI Discovery & Ideation</div>
+      <button class="nav-item" data-view="niche-discovery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Niche Discovery
+      </button>
+      <button class="nav-item" data-view="hook-generator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Viral Hook Generator
+      </button>
+      <button class="nav-item" data-view="idea-generator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        Video Idea Generator
+      </button>
+
+      <div class="nav-section-label">Global SEO & Packaging</div>
+      <button class="nav-item" data-view="seo-titles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        SEO Title Generator
+      </button>
+      <button class="nav-item" data-view="descriptions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        Description & Caption
+      </button>
+      <button class="nav-item" data-view="hashtags">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+        Hashtag Generator
+      </button>
+      <button class="nav-item" data-view="complete-package">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Complete Content Package
+      </button>
+
+      <div class="nav-section-label">Library & System</div>
+      <button class="nav-item" data-view="saved-ideas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Saved Ideas
+        <span class="nav-badge" id="savedCountBadge">0</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div>YouTube Shorts & TikTok Engine</div>
+      <div style="margin-top:2px;color:#475569;">v2.4 • LocalStorage Enabled</div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <div class="main-wrapper">
+    <!-- Top Header with Global Market Mode Selectors -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-title-group">
+          <h2 id="headerViewTitle">Dashboard Overview</h2>
+          <p id="headerViewSubtitle">Global short-form content intelligence & opportunity workspace</p>
+        </div>
+      </div>
+
+      <div class="global-controls">
+        <!-- Global Market Target Selector -->
+        <div class="control-pill">
+          <label for="globalMarketSelect">MARKET:</label>
+          <select id="globalMarketSelect">
+            <option value="Worldwide" selected>Worldwide</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="Southeast Asia">Southeast Asia</option>
+            <option value="Latin America">Latin America</option>
+            <option value="Middle East">Middle East</option>
+            <option value="Custom Country">Custom Country</option>
+          </select>
+          <input type="text" id="globalCustomCountryInput" placeholder="Enter country..." style="display:none;" />
+        </div>
+
+        <!-- Global Language Selector -->
+        <div class="control-pill">
+          <label for="globalLangSelect">LANG:</label>
+          <select id="globalLangSelect">
+            <option value="English" selected>English</option>
+            <option value="Auto Detect Language">Auto Detect Language</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Portuguese">Portuguese</option>
+            <option value="French">French</option>
+            <option value="German">German</option>
+            <option value="Italian">Italian</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Korean">Korean</option>
+            <option value="Mandarin Chinese">Mandarin Chinese</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Indonesian">Indonesian</option>
+            <option value="Any Language">Any Language</option>
+          </select>
+        </div>
+
+        <!-- AI Connection Status Badge -->
+        <button id="aiStatusBadge" class="status-badge demo" title="Click to configure AI API or Proxy in Settings">
+          <span class="status-dot"></span>
+          <span id="aiStatusText">DEMO MODE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace Views -->
+    <main class="workspace">
+
+      <!-- ====================================================================
+           VIEW 1: DASHBOARD
+           ==================================================================== -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="ai-disclaimer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span><strong>Transparency Notice:</strong> All opportunity scores, competition levels, and audience metrics are AI-assisted strategic evaluations—not live YouTube/TikTok search volume data or guaranteed virality metrics.</span>
+        </div>
+
+        <!-- KPI Stats Grid -->
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="card">
+            <div style="color:var(--text-secondary);font-size:12px;font-weight:600;">SAVED ITEMS IN LIBRARY</div>
+            <div id="kpiTotalSaved" style="font-size:28px;font-weight:800;margin:6px 0;color:#fff;">0</div>
+            <div style="font-size:11.5px;color:#60a5fa;">Stored locally in browser</div>
+          </div>
+          <div class="card">
+            <div style="color:var(--text-secondary);font-size:12px;font-weight:600;">FAVORITED IDEAS</div>
+            <div id="kpiTotalFavorites" style="font-size:28px;font-weight:800;margin:6px 0;color:#fbbf24;">0</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">High-priority production picks</div>
+          </div>
+          <div class="card">
+            <div style="color:var(--text-secondary);font-size:12px;font-weight:600;">COMPLETE PACKAGES</div>
+            <div id="kpiTotalPackages" style="font-size:28px;font-weight:800;margin:6px 0;color:#c084fc;">0</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">Ready-to-shoot blueprints</div>
+          </div>
+          <div class="card">
+            <div style="color:var(--text-secondary);font-size:12px;font-weight:600;">AVG AI OPPORTUNITY SCORE</div>
+            <div id="kpiAvgScore" style="font-size:28px;font-weight:800;margin:6px 0;color:#34d399;">—</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">AI evaluation index (0–100)</div>
+          </div>
+        </div>
+
+        <!-- Quick Launch Modules -->
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-blue" style="margin-bottom:8px;">STEP 1 • DISCOVERY</span>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Global Niche Discovery</h3>
+              <p style="color:var(--text-secondary);font-size:13px;">Uncover evergreen and emerging sub-niches across 28+ categories tailored to your target market & format.</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('niche-discovery')">Explore Niches →</button>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-violet" style="margin-bottom:8px;">STEP 2 • RETENTION</span>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">20+ Viral Hook Generator</h3>
+              <p style="color:var(--text-secondary);font-size:13px;">Craft scroll-stopping 1–3 second opening hooks across 15 psychological & storytelling frameworks.</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('hook-generator')">Generate Hooks →</button>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-green" style="margin-bottom:8px;">ALL-IN-ONE BLUEPRINT</span>
+              <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Complete Content Package</h3>
+              <p style="color:var(--text-secondary);font-size:13px;">Generate hook, script scenes, SEO titles, YouTube & TikTok descriptions, hashtags, and thumbnail text in 1 click.</p>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('complete-package')">Build Full Package →</button>
+          </div>
+        </div>
+
+        <!-- Visualization & Recent Activity -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Saved Content Distribution (Visual Analytics)
+              </div>
+            </div>
+            <div style="position:relative;height:230px;width:100%;">
+              <canvas id="dashboardChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Recent Saved Library Items
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="App.navigate('saved-ideas')">View All →</button>
+            </div>
+            <div id="dashboardRecentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 2: GLOBAL NICHE DISCOVERY
+           ==================================================================== -->
+      <section id="view-niche-discovery" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Global Niche Discovery Engine</div>
+            <span class="badge badge-blue">Global & Multi-Language Ready</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ndCategory">Category</label>
+              <select id="ndCategory" class="select">
+                <option value="All Categories">All Categories</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Education">Education</option>
+                <option value="Technology">Technology</option>
+                <option value="AI & Automation">AI & Automation</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Business">Business</option>
+                <option value="Finance">Finance</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Health & Fitness">Health & Fitness</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Animals">Animals</option>
+                <option value="Nature">Nature</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Sports">Sports</option>
+                <option value="Motivation">Motivation</option>
+                <option value="DIY">DIY</option>
+                <option value="Facts">Facts</option>
+                <option value="Storytelling">Storytelling</option>
+                <option value="Art & Creativity">Art & Creativity</option>
+                <option value="Religion & Philosophy">Religion & Philosophy</option>
+                <option value="Pop Culture">Pop Culture</option>
+                <option value="Trending Topics">Trending Topics</option>
+                <option value="Other / Custom Niche">Other / Custom Niche</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="ndCustomNicheGroup" style="display:none;">
+              <label for="ndCustomNicheInput">Custom Niche / Topic Seed</label>
+              <input type="text" id="ndCustomNicheInput" class="input" placeholder="e.g., Retro Restoration, Urban Gardening..." />
+            </div>
+
+            <div class="form-group">
+              <label for="ndCompetition">Estimated Competition</label>
+              <select id="ndCompetition" class="select">
+                <option value="Any">Any Competition</option>
+                <option value="Low">Low (AI Estimate)</option>
+                <option value="Medium">Medium (AI Estimate)</option>
+                <option value="High">High (AI Estimate)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ndFormat">Content Format</label>
+              <select id="ndFormat" class="select">
+                <option value="Any">Any Format</option>
+                <option value="Faceless">Faceless</option>
+                <option value="On-camera">On-camera</option>
+                <option value="Animation">Animation</option>
+                <option value="AI-generated">AI-generated</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ndDuration">Video Duration</label>
+              <select id="ndDuration" class="select">
+                <option value="30–60 seconds">30–60 seconds</option>
+                <option value="15–30 seconds">15–30 seconds</option>
+                <option value="60–180 seconds">60–180 seconds</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ndStyle">Content Style</label>
+              <select id="ndStyle" class="select">
+                <option value="Educational">Educational</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Storytelling">Storytelling</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Listicle">Listicle</option>
+                <option value="Tutorial">Tutorial</option>
+                <option value="Emotional">Emotional</option>
+                <option value="Controversial">Controversial</option>
+                <option value="Inspirational">Inspirational</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button id="btnGenerateNiches" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Discover Global Niches
+            </button>
+            <span style="font-size:12px;color:var(--text-muted);">Generates 4 deep-dive sub-niches + 10 video ideas each</span>
+          </div>
+        </div>
+
+        <div id="nicheResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Ready to Discover Untapped Global Niches</h3>
+            <p>Select your preferred category, format, and style above, then click <strong>Discover Global Niches</strong> to generate tailored sub-niches with 10 actionable video ideas each.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 3: VIRAL HOOK GENERATOR
+           ==================================================================== -->
+      <section id="view-hook-generator" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Viral Short-Form Hook Generator (1–3s Scroll Stoppers)</div>
+            <span class="badge badge-violet">15 Hook Frameworks • 20+ Variations</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="hookTopicInput">Video Topic, Niche, or Core Idea *</label>
+              <input type="text" id="hookTopicInput" class="input" placeholder="e.g., Why Japan's vending machines never get vandalized, AI tools for solo founders..." />
+            </div>
+
+            <div class="form-group">
+              <label for="hookCategoryFilter">Focus Hook Category</label>
+              <select id="hookCategoryFilter" class="select">
+                <option value="All">All 15 Categories (20 Hooks)</option>
+                <option value="Curiosity Hook">Curiosity Hook</option>
+                <option value="Shock Hook">Shock Hook</option>
+                <option value="Controversial Hook">Controversial Hook</option>
+                <option value="Emotional Hook">Emotional Hook</option>
+                <option value="Storytelling Hook">Storytelling Hook</option>
+                <option value="Question Hook">Question Hook</option>
+                <option value="Educational Hook">Educational Hook</option>
+                <option value="Unexpected Fact Hook">Unexpected Fact Hook</option>
+                <option value="Problem-Solution Hook">Problem-Solution Hook</option>
+                <option value="Psychological Hook">Psychological Hook</option>
+                <option value="Mystery Hook">Mystery Hook</option>
+                <option value="Pattern Interrupt Hook">Pattern Interrupt Hook</option>
+                <option value="FOMO Hook">FOMO Hook</option>
+                <option value="Challenge Hook">Challenge Hook</option>
+                <option value="Authority Hook">Authority Hook</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button id="btnGenerateHooks" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Generate 20 Viral Hooks
+            </button>
+            <button id="btnCopyAllHooks" class="btn btn-secondary" style="display:none;">Copy All Hooks</button>
+          </div>
+        </div>
+
+        <div id="hookResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Engineer High-Retention Opening Hooks</h3>
+            <p>Enter any video topic or niche above to generate 20 non-clickbait, vertical-optimized hooks with AI scoring for Hook Strength, Curiosity Factor, Emotional Impact, and Audience Relevance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 4: VIDEO IDEA GENERATOR
+           ==================================================================== -->
+      <section id="view-idea-generator" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Batch Video Idea Generator</div>
+            <span class="badge badge-cyan">10 to 50 Ideas Per Batch</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="ideaNicheInput">Niche, Industry, or Theme *</label>
+              <input type="text" id="ideaNicheInput" class="input" placeholder="e.g., Personal Finance for Gen Z, Deep Sea Mysteries, Practical Stoicism..." />
+            </div>
+
+            <div class="form-group">
+              <label for="ideaCountSelect">Batch Quantity</label>
+              <select id="ideaCountSelect" class="select">
+                <option value="10" selected>10 Video Ideas</option>
+                <option value="20">20 Video Ideas</option>
+                <option value="30">30 Video Ideas</option>
+                <option value="50">50 Video Ideas</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button id="btnGenerateIdeas" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              Generate Video Ideas
+            </button>
+          </div>
+        </div>
+
+        <div id="ideaResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <h3>Build Your Content Calendar in Seconds</h3>
+            <p>Generate 10, 20, 30, or 50 structured short-form video concepts complete with unique angles, visual direction, storylines, CTAs, and 6-factor AI Opportunity Scores.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 5: AUTOMATIC SEO TITLE GENERATOR
+           ==================================================================== -->
+      <section id="view-seo-titles" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Automatic Global SEO Title Generator</div>
+            <span class="badge badge-blue">YouTube Shorts & TikTok Search</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="seoTopicInput">Video Topic or Working Concept *</label>
+              <input type="text" id="seoTopicInput" class="input" placeholder="e.g., How to fall asleep in 2 minutes using the military method..." />
+            </div>
+            <div class="form-group">
+              <label for="seoKeywordInput">Optional Target Keyword</label>
+              <input type="text" id="seoKeywordInput" class="input" placeholder="e.g., military sleep method" />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="btnGenerateSeo" class="btn btn-primary">Generate 5 SEO Title Variations</button>
+          </div>
+        </div>
+
+        <div id="seoResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <h3>Rank Higher in Short-Form Search</h3>
+            <p>Generate primary & secondary keywords, search intent classification, and 5 natural, high-CTR SEO titles without keyword stuffing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 6: AUTOMATIC DESCRIPTION & CAPTION GENERATOR
+           ==================================================================== -->
+      <section id="view-descriptions" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">YouTube Shorts Description & TikTok Caption Generator</div>
+            <span class="badge badge-violet">Platform-Native Formatting</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="descTopicInput">Video Title, Topic, or Summary *</label>
+              <input type="text" id="descTopicInput" class="input" placeholder="e.g., 3 hidden psychology tricks supermarkets use to make you spend more..." />
+            </div>
+            <div class="form-group">
+              <label for="descToneSelect">Caption Tone</label>
+              <select id="descToneSelect" class="select">
+                <option value="Engaging & Conversational">Engaging & Conversational</option>
+                <option value="Educational & Authoritative">Educational & Authoritative</option>
+                <option value="Curiosity & Mystery">Curiosity & Mystery</option>
+                <option value="Actionable & Punchy">Actionable & Punchy</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="btnGenerateDesc" class="btn btn-primary">Generate Descriptions & Captions</button>
+          </div>
+        </div>
+
+        <div id="descResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+            </div>
+            <h3>Platform-Optimized Metadata & Engagement Triggers</h3>
+            <p>Generate tailored YouTube Shorts descriptions, punchy TikTok captions, natural keywords, CTAs, and comment-baiting questions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 7: GLOBAL HASHTAG GENERATOR
+           ==================================================================== -->
+      <section id="view-hashtags" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Global Categorized Hashtag Generator</div>
+            <span class="badge badge-green">Zero-Spam Semantic Clustering</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="hashTopicInput">Niche, Topic, or Primary Keywords *</label>
+              <input type="text" id="hashTopicInput" class="input" placeholder="e.g., Minimalist Desk Setup, Productivity Hacks, Home Coffee Brewing..." />
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button id="btnGenerateHashtags" class="btn btn-primary">Generate Platform Hashtag Sets</button>
+          </div>
+        </div>
+
+        <div id="hashtagResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+            </div>
+            <h3>Structured Discovery & Niche Hashtags</h3>
+            <p>Generate Broad Global, Niche-Specific, Discovery, and AI-Recommended Trend-Style hashtags separated cleanly for YouTube Shorts and TikTok.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 8: COMPLETE CONTENT PACKAGE
+           ==================================================================== -->
+      <section id="view-complete-package" class="view-section">
+        <div class="card" style="margin-bottom:20px;border-color:rgba(139, 92, 246, 0.35);">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              All-In-One Production Blueprint Generator
+            </div>
+            <span class="badge badge-violet">Full Script + SEO + Visuals</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="pkgTopicInput">Niche, Video Idea, or Topic *</label>
+              <input type="text" id="pkgTopicInput" class="input" placeholder="e.g., The hidden engineering behind Formula 1 pit stops in 1.8 seconds..." />
+            </div>
+            <div class="form-group">
+              <label for="pkgFormatSelect">Production Format</label>
+              <select id="pkgFormatSelect" class="select">
+                <option value="Faceless Voiceover + B-Roll">Faceless Voiceover + B-Roll</option>
+                <option value="On-Camera Talking Head">On-Camera Talking Head</option>
+                <option value="Motion Graphics / Animation">Motion Graphics / Animation</option>
+                <option value="AI Visual Storytelling">AI Visual Storytelling</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button id="btnGeneratePackage" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              GENERATE COMPLETE CONTENT PACKAGE
+            </button>
+          </div>
+        </div>
+
+        <div id="packageResultsContainer">
+          <div class="empty-state">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>Complete End-to-End Short-Form Production Blueprint</h3>
+            <p>One click generates Niche, Sub-niche, Main & Alternative Hooks, Scene-by-Scene Script, SEO Titles, YouTube & TikTok Metadata, Categorized Hashtags, Thumbnail Text, and Opportunity Score.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 9: SAVED IDEAS (HISTORY & EXPORT)
+           ==================================================================== -->
+      <section id="view-saved-ideas" class="view-section">
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div class="card-title">Saved Ideas & Content Library (LocalStorage)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnCopyAllSaved" class="btn btn-secondary btn-sm">Copy All Content</button>
+              <button id="btnExportCSV" class="btn btn-secondary btn-sm">Export CSV</button>
+              <button id="btnExportTXT" class="btn btn-secondary btn-sm">Export TXT</button>
+              <button id="btnClearSaved" class="btn btn-danger btn-sm">Clear All</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="savedSearchInput">Search Saved Library</label>
+              <input type="text" id="savedSearchInput" class="input" placeholder="Search by keyword, hook, or niche..." />
+            </div>
+            <div class="form-group">
+              <label for="savedTypeFilter">Filter by Type / Niche</label>
+              <select id="savedTypeFilter" class="select">
+                <option value="ALL">All Saved Items</option>
+                <option value="Niche">Niches</option>
+                <option value="Hook">Viral Hooks</option>
+                <option value="Video Idea">Video Ideas</option>
+                <option value="Complete Package">Complete Packages</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="savedFavFilter">Favorites Filter</label>
+              <select id="savedFavFilter" class="select">
+                <option value="ALL">Show All</option>
+                <option value="FAV_ONLY">★ Favorites Only</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="savedListContainer"></div>
+      </section>
+
+      <!-- ====================================================================
+           VIEW 10: SETTINGS (AI API & PROXY CONFIGURATION + DOCS)
+           ==================================================================== -->
+      <section id="view-settings" class="view-section">
+        <div class="grid-2">
+          <!-- API Configuration Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">AI Engine & Backend Proxy Settings</div>
+              <span id="settingsModePill" class="badge badge-amber">DEMO MODE ACTIVE</span>
+            </div>
+
+            <p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px;">
+              Connect any OpenAI-compatible API, Gemini REST endpoint, or your own secure Backend Proxy URL. Keys are stored strictly in your browser's <code>localStorage</code> and never hardcoded.
+            </p>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="cfgEngineMode">Execution Mode</label>
+              <select id="cfgEngineMode" class="select">
+                <option value="demo">Transparent DEMO Mode (Built-in Procedural AI Engine)</option>
+                <option value="live">Live AI API / Backend Proxy Mode</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="cfgApiEndpoint">API Endpoint or Backend Proxy URL</label>
+              <input type="url" id="cfgApiEndpoint" class="input" placeholder="https://api.openai.com/v1/chat/completions or https://your-proxy.com/api/generate" />
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="cfgApiKey">API Key / Bearer Token (Optional if using Server Proxy)</label>
+              <input type="password" id="cfgApiKey" class="input" placeholder="sk-... or proxy-token (stored locally in browser)" />
+            </div>
+
+            <div class="form-group" style="margin-bottom:18px;">
+              <label for="cfgModelName">Model Identifier</label>
+              <input type="text" id="cfgModelName" class="input" placeholder="e.g., gpt-4o-mini, gemini-2.5-flash, claude-3-5-sonnet" />
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="btnSaveSettings" class="btn btn-primary">Save Configuration</button>
+              <button id="btnTestConnection" class="btn btn-secondary">Test Connection</button>
+              <button id="btnResetSettings" class="btn btn-ghost">Reset to Demo</button>
+            </div>
+          </div>
+
+          <!-- Documentation & Architecture Guide -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Setup & API Integration Guide</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--text-secondary);">
+              <div>
+                <strong style="color:#fff;">1. Running Locally (Zero Build Required)</strong>
+                <p style="margin-top:4px;">Save this single <code>index.html</code> file anywhere on your computer and open it directly in Chrome, Edge, Firefox, or Safari. All history is persisted automatically via <code>localStorage</code>.</p>
+              </div>
+
+              <div>
+                <strong style="color:#fff;">2. Connecting a Live AI API or Secure Backend Proxy</strong>
+                <p style="margin-top:4px;">For production deployments, route requests through a lightweight Node/Python proxy so API keys remain server-side. Your endpoint should accept a JSON POST body with <code>{ model, messages }</code> and return OpenAI-compatible <code>choices[0].message.content</code> JSON.</p>
+                <pre class="code-block">// Example Node.js Express Proxy Route
+app.post('/api/generate', async (req, res) => {
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${process.env.AI_API_KEY}`
+    },
+    body: JSON.stringify(req.body)
+  });
+  const data = await response.json();
+  res.json(data);
+});</pre>
+              </div>
+
+              <div>
+                <strong style="color:#fff;">3. Data Honesty & Scoring Standard</strong>
+                <p style="margin-top:4px;">When live search metrics are unavailable, competition tiers, trending hashtags, and 0–100 Opportunity Scores are transparently labeled as <strong>AI Estimates</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Custom Confirmation Modal (Replaces native confirm/alert) -->
+<div id="confirmModal" class="modal-overlay">
+  <div class="modal-box">
+    <h3 id="confirmModalTitle" style="font-size:16px;font-weight:700;margin-bottom:8px;">Confirm Action</h3>
+    <p id="confirmModalText" style="color:var(--text-secondary);font-size:13.5px;margin-bottom:20px;">Are you sure?</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button id="confirmModalCancel" class="btn btn-secondary btn-sm">Cancel</button>
+      <button id="confirmModalOk" class="btn btn-danger btn-sm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * ============================================================================
+ * GLOBAL SHORTS NICHE & HOOK GENERATOR
+ * Modular Single-File Vanilla JS Architecture:
+ * 1. AppState       - Centralized reactive state & global market/language config
+ * 2. StorageManager - Persistent LocalStorage layer for saved items & settings
+ * 3. DemoGenerator  - Rich, multi-language, context-aware procedural AI engine
+ * 4. AIEngine       - Unified execution layer (Live API/Proxy + Demo fallback)
+ * 5. ExportManager  - Real CSV/TXT file download & Clipboard utilities
+ * 6. UIRenderer     - Component rendering, Canvas charts, score meters, events
+ * ============================================================================
+ */
+
+/* ----------------------------------------------------------------------------
+   1. APP STATE
+   ---------------------------------------------------------------------------- */
+const AppState = {
+  currentView: 'dashboard',
+  market: 'Worldwide',
+  customCountry: '',
+  language: 'English',
+  settings: {
+    mode: 'demo', // 'demo' | 'live'
+    endpoint: '',
+    apiKey: '',
+    model: 'gpt-4o-mini'
+  },
+  savedItems: [],
+  lastGeneratedHooks: [],
+  getEffectiveMarket() {
+    if (this.market === 'Custom Country' && this.customCountry.trim()) {
+      return this.customCountry.trim();
+    }
+    return this.market || 'Worldwide';
+  },
+  getEffectiveLanguage() {
+    if (this.language === 'Auto Detect Language' || this.language === 'Any Language') {
+      const map = {
+        'Indonesia': 'Indonesian',
+        'Southeast Asia': 'English / Indonesian',
+        'Latin America': 'Spanish',
+        'Middle East': 'Arabic',
+        'Europe': 'English'
+      };
+      return map[this.getEffectiveMarket()] || 'English';
+    }
+    return this.language || 'English';
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   2. STORAGE MANAGER (LocalStorage Persistence)
+   ---------------------------------------------------------------------------- */
+const StorageManager = {
+  KEYS: {
+    SAVED: 'gsnh_saved_items_v1',
+    SETTINGS: 'gsnh_settings_v1',
+    GLOBAL: 'gsnh_global_prefs_v1'
+  },
+
+  init() {
+    try {
+      const savedRaw = localStorage.getItem(this.KEYS.SAVED);
+      if (savedRaw) AppState.savedItems = JSON.parse(savedRaw);
+
+      const settingsRaw = localStorage.getItem(this.KEYS.SETTINGS);
+      if (settingsRaw) Object.assign(AppState.settings, JSON.parse(settingsRaw));
+
+      const globalRaw = localStorage.getItem(this.KEYS.GLOBAL);
+      if (globalRaw) {
+        const prefs = JSON.parse(globalRaw);
+        AppState.market = prefs.market || 'Worldwide';
+        AppState.customCountry = prefs.customCountry || '';
+        AppState.language = prefs.language || 'English';
+      }
+    } catch (e) {
+      console.warn('LocalStorage read error:', e);
+    }
+  },
+
+  saveItems() {
+    try {
+      localStorage.setItem(this.KEYS.SAVED, JSON.stringify(AppState.savedItems));
+      UIRenderer.updateBadgesAndDashboard();
+    } catch (e) {
+      UIRenderer.toast('Failed to save to LocalStorage (storage full).', 'error');
+    }
+  },
+
+  saveSettings() {
+    try {
+      localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify(AppState.settings));
+      UIRenderer.updateAIStatusUI();
+    } catch (e) {
+      UIRenderer.toast('Could not persist settings.', 'error');
+    }
+  },
+
+  saveGlobalPrefs() {
+    try {
+      localStorage.setItem(this.KEYS.GLOBAL, JSON.stringify({
+        market: AppState.market,
+        customCountry: AppState.customCountry,
+        language: AppState.language
+      }));
+    } catch (e) {}
+  },
+
+  addItem(item) {
+    const entry = {
+      id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      createdAt: new Date().toISOString(),
+      favorite: false,
+      market: AppState.getEffectiveMarket(),
+      language: AppState.getEffectiveLanguage(),
+      ...item
+    };
+    AppState.savedItems.unshift(entry);
+    this.saveItems();
+    UIRenderer.toast(`Saved "${entry.title}" to library!`, 'success');
+    return entry;
+  },
+
+  toggleFavorite(id) {
+    const found = AppState.savedItems.find(i => i.id === id);
+    if (found) {
+      found.favorite = !found.favorite;
+      this.saveItems();
+      UIRenderer.renderSavedList();
+    }
+  },
+
+  deleteItem(id) {
+    AppState.savedItems = AppState.savedItems.filter(i => i.id !== id);
+    this.saveItems();
+    UIRenderer.renderSavedList();
+    UIRenderer.toast('Item removed from library.', 'warning');
+  },
+
+  clearAll() {
+    AppState.savedItems = [];
+    this.saveItems();
+    UIRenderer.renderSavedList();
+    UIRenderer.toast('All saved items cleared.', 'warning');
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   3. DEMO GENERATOR (Intelligent Multi-Language Context-Aware Engine)
+   ---------------------------------------------------------------------------- */
+const DemoGenerator = {
+  // Language localization snippets for natural multi-language output in Demo Mode
+  langPhrases: {
+    'English': {
+      stopScrolling: 'Stop scrolling if you care about',
+      nobodyTells: 'Nobody talks about this hidden truth in',
+      mistake: 'The #1 mistake beginners make with',
+      secret: 'Here is how top experts actually approach',
+      cta: 'Follow for daily actionable breakdowns and save this for later!',
+      commentQ: 'Which part surprised you the most? Drop your thoughts below!'
+    },
+    'Indonesian': {
+      stopScrolling: 'Berhenti scroll dulu kalau kamu peduli soal',
+      nobodyTells: 'Jarang ada yang bahas fakta tersembunyi di balik',
+      mistake: 'Kesalahan nomor 1 yang sering dilakukan pemula saat belajar',
+      secret: 'Begini cara sebenarnya para ahli membedah',
+      cta: 'Follow untuk insight harian dan simpan video ini biar gak lupa!',
+      commentQ: 'Bagian mana yang paling bikin kamu kaget? Tulis di kolom komentar!'
+    },
+    'Spanish': {
+      stopScrolling: 'Deja de deslizar si te interesa aprender sobre',
+      nobodyTells: 'Nadie te cuenta esta verdad oculta sobre',
+      mistake: 'El error #1 que cometen los principiantes en',
+      secret: 'Así es como los expertos realmente dominan',
+      cta: '¡Sígueme para más contenido diario y guarda este video!',
+      commentQ: '¿Qué parte te sorprendió más? ¡Cuéntame en los comentarios!'
+    },
+    'Portuguese': {
+      stopScrolling: 'Pare de rolar a tela se você se importa com',
+      nobodyTells: 'Ninguém te conta essa verdade oculta sobre',
+      mistake: 'O erro #1 que iniciantes cometem em',
+      secret: 'É assim que os especialistas realmente dominam',
+      cta: 'Siga para mais dicas diárias e salve este vídeo para depois!',
+      commentQ: 'Qual parte mais te surpreendeu? Comente aqui embaixo!'
+    },
+    'French': {
+      stopScrolling: 'Arrêtez de scroller si vous vous intéressez à',
+      nobodyTells: 'Personne ne parle de cette vérité cachée sur',
+      mistake: 'L’erreur n°1 que font les débutants avec',
+      secret: 'Voici comment les experts abordent réellement',
+      cta: 'Abonnez-vous pour plus d’analyses et enregistrez cette vidéo !',
+      commentQ: 'Quelle partie vous a le plus surpris ? Dites-le en commentaire !'
+    },
+    'German': {
+      stopScrolling: 'Stopp kurz, wenn dich dieses Thema interessiert:',
+      nobodyTells: 'Niemand spricht über diese versteckte Wahrheit bei',
+      mistake: 'Der häufigste Fehler, den Anfänger machen bei',
+      secret: 'So gehen echte Experten wirklich vor bei',
+      cta: 'Folge für tägliche Insights und speichere dir dieses Video!',
+      commentQ: 'Welcher Punkt hat dich am meisten überrascht? Schreib es in die Kommentare!'
+    },
+    'Japanese': {
+      stopScrolling: 'これを知らないと損をする重要なポイント：',
+      nobodyTells: '意外と語られない本当の裏話：',
+      mistake: '初心者が最初にやりがちな最大の失敗：',
+      secret: 'プロが実践している本当のアプローチ：',
+      cta: '毎日の学びを見逃さないようフォロー＆保存しておきましょう！',
+      commentQ: '一番驚いたポイントはどれですか？コメントで教えてください！'
+    },
+    'Korean': {
+      stopScrolling: '이 주제에 관심 있다면 잠깐 멈춰보세요:',
+      nobodyTells: '아무도 알려주지 않는 숨겨진 핵심 원리:',
+      mistake: '초보자가 가장 흔하게 저지르는 치명적 실수:',
+      secret: '전문가들이 실제로 접근하는 핵심 방법:',
+      cta: '매일 유익한 인사이트를 받아보려면 팔로우하고 저장해두세요!',
+      commentQ: '어떤 부분이 가장 흥미로웠나요? 댓글로 의견을 남겨주세요!'
+    },
+    'Arabic': {
+      stopScrolling: 'توقف عن التمرير إذا كنت مهتماً بـ',
+      nobodyTells: 'لا أحد يخبرك بهذه الحقيقة المخفية حول',
+      mistake: 'الخطأ الأول الذي يقع فيه المبتدئون في',
+      secret: 'هكذا يتعامل الخبراء فعلياً مع',
+      cta: 'تابع الحساب للمزيد من الفائدة واحفظ الفيديو للرجوع إليه!',
+      commentQ: 'أي جزء أثار دهشتك أكثر؟ شاركنا رأيك في التعليقات!'
+    }
+  },
+
+  getPhraseSet(lang) {
+    return this.langPhrases[lang] || this.langPhrases['English'];
+  },
+
+  computeOpportunityScore(seedStr) {
+    // Deterministic yet varied scoring based on string hash so results feel realistic & consistent
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+      hash |= 0;
+    }
+    const r = (offset) => 68 + Math.abs((hash + offset * 37) % 29); // Range 68 - 96
+    const appeal = r(1);
+    const hook = r(2);
+    const share = r(3);
+    const retention = r(4);
+    const unique = r(5);
+    const feasible = r(6);
+    const total = Math.round((appeal + hook + share + retention + unique + feasible) / 6);
+    return { total, appeal, hook, share, retention, unique, feasible };
+  },
+
+  generateNiches({ category, customNiche, competition, format, duration, style, market, language }) {
+    const baseCategory = category === 'Other / Custom Niche' && customNiche ? customNiche : (category === 'All Categories' ? 'Global Micro-Education & Storytelling' : category);
+    const compLabel = competition === 'Any' ? 'Low–Medium (AI Estimate)' : `${competition} (AI Estimate)`;
+
+    const blueprints = [
+      {
+        suffix: 'Hidden Systems & Unseen Mechanics',
+        type: 'Evergreen',
+        monetization: 'High (Digital Guides, Affiliate Gear, Creator Rewards)',
+        angle: `Deconstruct everyday phenomena inside ${baseCategory} using fast-paced ${format === 'Any' ? 'visual' : format} storytelling (${duration}) in a ${style} tone.`,
+        audience: `Curious ${market} viewers aged 18–44 who enjoy high-density ${style.toLowerCase()} shorts in ${language}.`
+      },
+      {
+        suffix: '60-Second Case Studies & Breakdowns',
+        type: 'Evergreen + Trend-Hybrid',
+        monetization: 'High (Sponsorships, Newsletter Funnel, SaaS Affiliates)',
+        angle: `Turn real-world wins, failures, and experiments in ${baseCategory} into tight ${duration} narrative arcs.`,
+        audience: `Growth-minded ${market} professionals, students, and enthusiasts consuming ${language} short-form feeds.`
+      },
+      {
+        suffix: 'Myth-Busting & Counter-Intuitive Facts',
+        type: 'Evergreen',
+        monetization: 'Medium–High (Ad Revenue Pool, Info-Products)',
+        angle: `Challenge common misconceptions in ${baseCategory} within the first 2 seconds, backed by clear visual proof.`,
+        audience: `Broad ${market} audiences who love sharing surprising facts in group chats.`
+      },
+      {
+        suffix: 'Practical Micro-Workflows & Rapid Wins',
+        type: 'Trend-Responsive',
+        monetization: 'Very High (Templates, Courses, Tool Referrals)',
+        angle: `Deliver one immediately usable takeaway per video in ${duration} using a ${style} delivery.`,
+        audience: `Action-oriented ${market} creators and learners looking for immediate results in ${language}.`
+      }
+    ];
+
+    return blueprints.map((bp, idx) => {
+      const nicheName = `${baseCategory}: ${bp.suffix}`;
+      const subNiche = `${bp.suffix} (${format === 'Any' ? 'Hybrid Visual' : format} • ${style})`;
+      const score = this.computeOpportunityScore(nicheName + market + language);
+
+      const ideas = Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        const patterns = [
+          `How ${baseCategory} silently shapes your daily decisions (Part ${num})`,
+          `3 overlooked details in ${baseCategory} most people miss completely`,
+          `Why 90% of beginners misunderstand this core rule of ${baseCategory}`,
+          `The 45-second breakdown of ${baseCategory}'s smartest innovation`,
+          `What happens when you test this ${baseCategory} principle in real life`,
+          `The untold backstory behind a major breakthrough in ${baseCategory}`,
+          `Stop doing this common ${baseCategory} habit—try this instead`,
+          `How experts solve complex ${baseCategory} problems in half the time`,
+          `The psychology behind why ${baseCategory} hooks human attention`,
+          `5 rapid-fire lessons from ${baseCategory} you can apply today`
+        ];
+        return patterns[i % patterns.length];
+      });
+
+      return {
+        nicheName,
+        subNiche,
+        targetAudience: bp.audience,
+        contentPotential: `Strong global retention & high save-to-view ratio potential for ${market} feeds`,
+        estimatedCompetition: compLabel,
+        evergreenOrTrend: bp.type,
+        monetizationPotential: bp.monetization,
+        suggestedAngle: bp.angle,
+        score,
+        ideas
+      };
+    });
+  },
+
+  generateHooks(topic, filterCategory, market, language) {
+    const p = this.getPhraseSet(language);
+    const cleanTopic = topic.trim();
+
+    const templates = [
+      { cat: 'Curiosity Hook', text: `${p.nobodyTells} "${cleanTopic}" — and it changes everything in 30 seconds.` },
+      { cat: 'Shock Hook', text: `Most people get "${cleanTopic}" completely backwards. Look at what actually happens.` },
+      { cat: 'Controversial Hook', text: `Unpopular opinion: standard advice about ${cleanTopic} is holding you back.` },
+      { cat: 'Emotional Hook', text: `If you have ever felt stuck with ${cleanTopic}, watch these next 20 seconds carefully.` },
+      { cat: 'Storytelling Hook', text: `30 days ago I tested a radical approach to ${cleanTopic}—here is the honest result.` },
+      { cat: 'Question Hook', text: `Have you ever wondered why some people master ${cleanTopic} effortlessly while others struggle?` },
+      { cat: 'Educational Hook', text: `Here is the exact 3-step framework behind ${cleanTopic} explained in plain ${language}.` },
+      { cat: 'Unexpected Fact Hook', text: `A tiny detail inside ${cleanTopic} accounts for almost 80% of the outcome.` },
+      { cat: 'Problem-Solution Hook', text: `${p.mistake} ${cleanTopic}—and the 10-second fix.` },
+      { cat: 'Psychological Hook', text: `Your brain is wired to overlook this subtle trigger in ${cleanTopic}.` },
+      { cat: 'Mystery Hook', text: `There is a hidden pattern inside ${cleanTopic} that almost nobody notices until you zoom in.` },
+      { cat: 'Pattern Interrupt Hook', text: `${p.stopScrolling} ${cleanTopic} — give me 15 seconds to prove why.` },
+      { cat: 'FOMO Hook', text: `Creators in ${market} are quietly using this ${cleanTopic} shift right now.` },
+      { cat: 'Challenge Hook', text: `Try this 24-hour ${cleanTopic} experiment and watch how fast your perspective shifts.` },
+      { cat: 'Authority Hook', text: `${p.secret} ${cleanTopic} when results actually matter.` },
+      { cat: 'Curiosity Hook', text: `What happens when you strip away all the noise around ${cleanTopic}?` },
+      { cat: 'Educational Hook', text: `Save this breakdown: the simplest visual explanation of ${cleanTopic} you will see today.` },
+      { cat: 'Problem-Solution Hook', text: `If ${cleanTopic} feels overly complicated, you are missing this one foundational piece.` },
+      { cat: 'Unexpected Fact Hook', text: `Before you spend another minute on ${cleanTopic}, check this counter-intuitive reality.` },
+      { cat: 'Storytelling Hook', text: `One small adjustment to ${cleanTopic} turned a complete failure into a repeatable system.` }
+    ];
+
+    let list = templates;
+    if (filterCategory && filterCategory !== 'All') {
+      list = templates.filter(t => t.cat === filterCategory);
+      // Ensure at least 6 variations if filtered to a single category
+      while (list.length < 6) {
+        const idx = list.length + 1;
+        list.push({
+          cat: filterCategory,
+          text: `[Variation #${idx}] ${cleanTopic}: why the first 3 seconds decide whether viewers stay or swipe.`
+        });
+      }
+    }
+
+    return list.map((item, index) => {
+      const s = this.computeOpportunityScore(item.text + index);
+      return {
+        id: 'hook_' + index + '_' + Date.now(),
+        category: item.cat,
+        text: item.text,
+        metrics: {
+          hookStrength: s.hook,
+          curiosityFactor: s.retention,
+          emotionalImpact: s.appeal,
+          audienceRelevance: s.share
+        }
+      };
+    });
+  },
+
+  generateVideoIdeas(niche, count, market, language) {
+    const p = this.getPhraseSet(language);
+    const angles = [
+      'Visual Deconstruction', 'Myth vs Reality', '3-Step Micro-Tutorial',
+      'Historical Backstory', 'Counter-Intuitive Case Study', 'Rapid Checklist',
+      'Before vs After Experiment', 'Psychology Breakdown', 'Common Mistake Fix',
+      'Future Trend Forecast'
+    ];
+
+    return Array.from({ length: count }, (_, i) => {
+      const angle = angles[i % angles.length];
+      const topic = `${niche}: ${angle} #${i + 1}`;
+      const score = this.computeOpportunityScore(topic + market);
+      return {
+        index: i + 1,
+        videoTopic: topic,
+        uniqueAngle: `${angle} tailored for ${market} viewers (${language})`,
+        targetAudience: `${market} short-form viewers interested in ${niche}`,
+        mainHook: `${p.nobodyTells} ${niche} (${angle}).`,
+        videoConcept: `A fast-paced vertical explainer breaking down ${niche} through a ${angle.toLowerCase()} lens with clear on-screen captions.`,
+        suggestedVisual: `Dynamic split-screen comparison, bold kinetic subtitles, tight zoom cuts every 2.5 seconds.`,
+        storyline: `0-3s: Pattern-interrupt hook → 3-15s: Setup & relatable tension → 15-38s: Core visual proof & takeaway → 38-45s: Loop transition & CTA.`,
+        cta: p.cta,
+        suggestedDuration: i % 3 === 0 ? '30–45 seconds' : (i % 3 === 1 ? '45–60 seconds' : '20–30 seconds'),
+        score
+      };
+    });
+  },
+
+  generateSeoTitles(topic, customKeyword, market, language) {
+    const kw = (customKeyword && customKeyword.trim()) ? customKeyword.trim() : topic.split(' ').slice(0, 4).join(' ');
+    return {
+      primaryKeyword: kw,
+      secondaryKeywords: [
+        `${kw} explained`,
+        `${kw} tips`,
+        `how ${kw} works`,
+        `${kw} ${market.toLowerCase()}`,
+        `shorts ${kw}`
+      ],
+      searchIntent: 'Informational & High-Retention Discovery',
+      mainTitle: `How ${kw} Actually Works (Explained in 45 Seconds)`,
+      alternatives: [
+        `${kw}: The Simple Breakdown Most People Miss`,
+        `3 Things You Should Know About ${kw} Before Starting`,
+        `Why ${kw} Is Changing How People Think About ${topic}`,
+        `The Real Truth Behind ${kw} — Quick Visual Guide`,
+        `${kw} Explained Simply (${language} Edition)`
+      ]
+    };
+  },
+
+  generateDescriptions(topic, tone, market, language) {
+    const p = this.getPhraseSet(language);
+    return {
+      youtubeDescription: `Ever wondered what really drives ${topic}? In this quick breakdown for ${market} viewers, we uncover the key mechanics, common misconceptions, and one practical takeaway you can use immediately.\n\n${p.cta}\n\n#Shorts #${topic.replace(/[^a-zA-Z0-9]/g, '').slice(0, 18) || 'Insights'}`,
+      tiktokCaption: `${topic} explained in under 45 seconds 👀✨ ${p.commentQ} #fyp #learnontiktok #shorts`,
+      shortCta: p.cta,
+      relevantKeywords: [topic, `${topic} explained`, `${topic} guide`, `${market} trends`, `short video tips`],
+      commentQuestion: p.commentQ
+    };
+  },
+
+  generateHashtags(topic, market, language) {
+    const cleanTag = topic.replace(/[^a-zA-Z0-9\u00C0-\u024F]/g, '').slice(0, 22) || 'ContentStrategy';
+    const words = topic.split(/\s+/).filter(w => w.length > 2).slice(0, 3).map(w => '#' + w.replace(/[^a-zA-Z0-9]/g, ''));
+
+    const broadGlobal = ['#Shorts', '#YouTubeShorts', '#TikTok', '#ViralVideo', '#ExplorePage', '#GlobalCreators'];
+    const nicheSpecific = [`#${cleanTag}`, ...words, `#${cleanTag}Tips`, `#${cleanTag}Explained`];
+    const discovery = ['#DidYouKnow', '#LearnSomethingNew', '#QuickTips', '#MicroLearning', '#StoryTime', '#ContentIdeas'];
+    const recommendedTrendStyle = ['#WatchTillTheEnd', '#MindBlown', '#CreatorEconomy', '#DailyInsights', '#ForYou'];
+
+    const youtubeSet = [...new Set(['#Shorts', `#${cleanTag}`, ...words.slice(0, 2), '#YouTubeShorts', '#LearnSomethingNew'])];
+    const tiktokSet = [...new Set([`#${cleanTag}`, ...words, '#fyp', '#foryou', '#learnontiktok', '#viral'])];
+
+    return {
+      broadGlobal,
+      nicheSpecific: [...new Set(nicheSpecific)],
+      discovery,
+      recommendedTrendStyle,
+      youtubeSet,
+      tiktokSet
+    };
+  },
+
+  generateCompletePackage(topic, format, market, language) {
+    const p = this.getPhraseSet(language);
+    const seo = this.generateSeoTitles(topic, '', market, language);
+    const desc = this.generateDescriptions(topic, 'Engaging', market, language);
+    const tags = this.generateHashtags(topic, market, language);
+    const score = this.computeOpportunityScore(topic + format + market + language);
+
+    return {
+      niche: topic,
+      subNiche: `${topic} — ${format}`,
+      videoIdea: `The 45-Second Visual Breakdown of ${topic}`,
+      targetAudience: `Global & ${market} short-form viewers (${language}) seeking high-clarity, fast-paced insights.`,
+      mainHook: `${p.nobodyTells} "${topic}" — watch this before you scroll.`,
+      alternativeHooks: [
+        `${p.stopScrolling} ${topic}.`,
+        `${p.mistake} ${topic} (and how to fix it).`,
+        `Here is why ${topic} works differently than most people assume.`,
+        `Give me 30 seconds to show you the hidden side of ${topic}.`,
+        `${p.secret} ${topic}.`
+      ],
+      videoTitle: seo.mainTitle,
+      seoKeywords: [seo.primaryKeyword, ...seo.secondaryKeywords],
+      youtubeDescription: desc.youtubeDescription,
+      tiktokCaption: desc.tiktokCaption,
+      youtubeHashtags: tags.youtubeSet,
+      tiktokHashtags: tags.tiktokSet,
+      storyline: `Open with a bold visual pattern interrupt introducing "${topic}", establish why conventional thinking falls short, reveal the core mechanism with concrete proof, and close with a seamless loop into a comment-triggering CTA.`,
+      scenes: [
+        { time: '00:00 – 00:03', label: 'The Hook (Scroll Stopper)', detail: `Visual zoom + bold kinetic caption: "${p.nobodyTells} ${topic}."` },
+        { time: '00:03 – 00:15', label: 'Context & Tension', detail: `Show the common misconception or everyday problem viewers in ${market} face regarding ${topic}.` },
+        { time: '00:15 – 00:38', label: 'Core Value & Proof', detail: `Deliver the 3-point visual breakdown using ${format.toLowerCase()} with rapid 2-second B-roll cuts.` },
+        { time: '00:38 – 00:45', label: 'Loop & CTA', detail: `Tie final sentence back to opening frame + prompt: "${desc.commentQuestion}"` }
+      ],
+      cta: p.cta,
+      thumbnailText: `THE TRUTH ABOUT ${topic.toUpperCase().slice(0, 24)}`,
+      score
+    };
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   4. AI ENGINE (Live API / Backend Proxy Integration + Graceful Demo Fallback)
+   ---------------------------------------------------------------------------- */
+const AIEngine = {
+  isLiveReady() {
+    return AppState.settings.mode === 'live' && AppState.settings.endpoint.trim().length > 0;
+  },
+
+  async callLiveAPI(systemPrompt, userPrompt) {
+    const { endpoint, apiKey, model } = AppState.settings;
+    const headers = { 'Content-Type': 'application/json' };
+    if (apiKey && apiKey.trim()) {
+      headers['Authorization'] = `Bearer ${apiKey.trim()}`;
+    }
+
+    const response = await fetch(endpoint.trim(), {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        model: model || 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: systemPrompt + ' Respond ONLY with valid JSON matching the requested schema.' },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.75
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`API HTTP ${response.status}: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    const rawText = data?.choices?.[0]?.message?.content || data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const cleaned = rawText.replace(/```json\n?/gi, '').replace(/```/g, '').trim();
+    return JSON.parse(cleaned);
+  },
+
+  async runTask(taskType, params, demoFallbackFn) {
+    // Simulate natural processing latency in demo mode for crisp UX feedback
+    if (!this.isLiveReady()) {
+      await new Promise(r => setTimeout(r, 420));
+      return { source: 'DEMO', data: demoFallbackFn() };
+    }
+
+    try {
+      const market = AppState.getEffectiveMarket();
+      const language = AppState.getEffectiveLanguage();
+      const sysPrompt = `You are a Global Short-Form Content Strategist & SEO Specialist for YouTube Shorts and TikTok. Target Market: ${market}. Output Language: ${language}. Never invent real-time search volume numbers; label estimates clearly.`;
+      const userPrompt = `Task: ${taskType}. Parameters: ${JSON.stringify(params)}. Return structured JSON matching the demo data format: ${JSON.stringify(demoFallbackFn()).slice(0, 1400)}`;
+      const liveData = await this.callLiveAPI(sysPrompt, userPrompt);
+      return { source: 'LIVE', data: liveData };
+    } catch (err) {
+      console.error('Live AI API Error, falling back to Demo Engine:', err);
+      UIRenderer.toast(`Live API error (${err.message}). Switched to Demo Engine.`, 'warning');
+      return { source: 'DEMO_FALLBACK', data: demoFallbackFn() };
+    }
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   5. EXPORT MANAGER (CSV, TXT, Clipboard)
+   ---------------------------------------------------------------------------- */
+const ExportManager = {
+  copyText(text, label = 'Copied to clipboard!') {
+    if (!text) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        UIRenderer.toast(label, 'success');
+      }).catch(() => this.fallbackCopy(text, label));
+    } else {
+      this.fallbackCopy(text, label);
+    }
+  },
+
+  fallbackCopy(text, label) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      UIRenderer.toast(label, 'success');
+    } catch (e) {
+      UIRenderer.toast('Unable to copy automatically.', 'error');
+    }
+    document.body.removeChild(ta);
+  },
+
+  downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  },
+
+  exportSavedCSV() {
+    if (!AppState.savedItems.length) {
+      UIRenderer.toast('No saved items to export.', 'warning');
+      return;
+    }
+    const headers = ['ID', 'Type', 'Title', 'Market', 'Language', 'Favorite', 'AI_Score', 'Created_At', 'Content_Summary'];
+    const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+    const rows = AppState.savedItems.map(item => [
+      item.id,
+      item.type,
+      item.title,
+      item.market,
+      item.language,
+      item.favorite ? 'Yes' : 'No',
+      item.score || '',
+      item.createdAt,
+      item.summary
+    ].map(escapeCSV).join(','));
+
+    const csv = [headers.join(','), ...rows].join('\n');
+    this.downloadFile(`global-shorts-ideas-${Date.now()}.csv`, csv, 'text/csv;charset=utf-8;');
+    UIRenderer.toast('Exported CSV file!', 'success');
+  },
+
+  exportSavedTXT() {
+    if (!AppState.savedItems.length) {
+      UIRenderer.toast('No saved items to export.', 'warning');
+      return;
+    }
+    const lines = AppState.savedItems.map((item, idx) => {
+      return [
+        `============================================================`,
+        `#${idx + 1} [${item.type.toUpperCase()}] ${item.title}`,
+        `Market: ${item.market} | Language: ${item.language} | AI Score: ${item.score || 'N/A'}/100 | Favorite: ${item.favorite ? '★' : 'No'}`,
+        `Saved: ${new Date(item.createdAt).toLocaleString()}`,
+        `------------------------------------------------------------`,
+        item.fullText || item.summary,
+        ``
+      ].join('\n');
+    });
+    this.downloadFile(`global-shorts-ideas-${Date.now()}.txt`, lines.join('\n'), 'text/plain;charset=utf-8;');
+    UIRenderer.toast('Exported TXT file!', 'success');
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   6. UI RENDERER & INTERACTION CONTROLLER
+   ---------------------------------------------------------------------------- */
+const UIRenderer = {
+  viewMeta: {
+    'dashboard': ['Dashboard Overview', 'Global short-form content intelligence & opportunity workspace'],
+    'niche-discovery': ['Global Niche Discovery', 'Discover high-potential sub-niches across any language or region'],
+    'hook-generator': ['Viral Hook Generator', 'Generate 20+ scroll-stopping 1–3s hooks across 15 proven categories'],
+    'idea-generator': ['Video Idea Generator', 'Batch-produce 10 to 50 structured short-form video concepts'],
+    'seo-titles': ['Automatic SEO Title Generator', 'Natural, search-ready titles tailored for YouTube Shorts & TikTok'],
+    'descriptions': ['Description & Caption Generator', 'Platform-native metadata, CTAs, and engagement questions'],
+    'hashtags': ['Global Hashtag Generator', 'Categorized non-spam hashtag clusters for YouTube Shorts & TikTok'],
+    'complete-package': ['Complete Content Package', 'End-to-end production script, hook, SEO & visual blueprint'],
+    'saved-ideas': ['Saved Ideas & History', 'Manage, favorite, search, and export your saved content library'],
+    'settings': ['Settings & AI API Integration', 'Configure Live AI endpoints, backend proxy, or Demo Mode']
+  },
+
+  esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  },
+
+  toast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.innerHTML = `<span>${this.esc(message)}</span>`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(20px)';
+      el.style.transition = 'all 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 3000);
+  },
+
+  confirmDialog(title, text, onConfirm) {
+    const modal = document.getElementById('confirmModal');
+    document.getElementById('confirmModalTitle').textContent = title;
+    document.getElementById('confirmModalText').textContent = text;
+    modal.classList.add('open');
+
+    const okBtn = document.getElementById('confirmModalOk');
+    const cancelBtn = document.getElementById('confirmModalCancel');
+
+    const cleanup = () => {
+      modal.classList.remove('open');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+    };
+
+    cancelBtn.onclick = cleanup;
+    okBtn.onclick = () => {
+      cleanup();
+      onConfirm();
+    };
+  },
+
+  renderLoader(container, text = 'Generating AI strategy...') {
+    container.innerHTML = `
+      <div class="card loader-box">
+        <div class="spinner"></div>
+        <div style="font-weight:700;font-size:15px;">${this.esc(text)}</div>
+        <div style="color:var(--text-secondary);font-size:12.5px;">Optimizing for ${this.esc(AppState.getEffectiveMarket())} (${this.esc(AppState.getEffectiveLanguage())})...</div>
+      </div>
+    `;
+  },
+
+  renderScorePanel(scoreObj) {
+    if (!scoreObj) return '';
+    const metrics = [
+      { label: 'Audience Appeal', val: scoreObj.appeal },
+      { label: 'Hook Strength', val: scoreObj.hook },
+      { label: 'Shareability', val: scoreObj.share },
+      { label: 'Retention Potential', val: scoreObj.retention },
+      { label: 'Content Uniqueness', val: scoreObj.unique },
+      { label: 'Production Feasibility', val: scoreObj.feasible }
+    ];
+    return `
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:12px;font-weight:700;color:#c4b5fd;">
+            AI CONTENT OPPORTUNITY SCORE: <span style="font-size:15px;color:#fff;">${scoreObj.total}/100</span>
+          </div>
+          <span style="font-size:11px;color:var(--text-muted);">*AI evaluation estimate, not a guarantee of virality</span>
+        </div>
+        <div class="grid-3" style="gap:10px;">
+          ${metrics.map(m => `
+            <div class="score-bar-wrap">
+              <div class="score-bar-label"><span>${m.label}</span><strong>${m.val}%</strong></div>
+              <div class="score-bar-track"><div class="score-bar-fill" style="width:${m.val}%;"></div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  updateAIStatusUI() {
+    const badge = document.getElementById('aiStatusBadge');
+    const text = document.getElementById('aiStatusText');
+    const settingsPill = document.getElementById('settingsModePill');
+    const isLive = AIEngine.isLiveReady();
+
+    if (isLive) {
+      badge.className = 'status-badge live';
+      text.textContent = `LIVE AI (${AppState.settings.model || 'API'})`;
+      if (settingsPill) {
+        settingsPill.className = 'badge badge-green';
+        settingsPill.textContent = 'LIVE API CONNECTED';
+      }
+    } else {
+      badge.className = 'status-badge demo';
+      text.textContent = 'DEMO MODE (Simulated AI)';
+      if (settingsPill) {
+        settingsPill.className = 'badge badge-amber';
+        settingsPill.textContent = 'DEMO MODE ACTIVE';
+      }
+    }
+  },
+
+  updateBadgesAndDashboard() {
+    const items = AppState.savedItems;
+    document.getElementById('savedCountBadge').textContent = items.length;
+    document.getElementById('kpiTotalSaved').textContent = items.length;
+    document.getElementById('kpiTotalFavorites').textContent = items.filter(i => i.favorite).length;
+    document.getElementById('kpiTotalPackages').textContent = items.filter(i => i.type === 'Complete Package').length;
+
+    const scored = items.filter(i => typeof i.score === 'number');
+    const avg = scored.length ? Math.round(scored.reduce((acc, i) => acc + i.score, 0) / scored.length) : '—';
+    document.getElementById('kpiAvgScore').textContent = scored.length ? `${avg}/100` : '—';
+
+    // Recent list on Dashboard
+    const recentEl = document.getElementById('dashboardRecentList');
+    if (!items.length) {
+      recentEl.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:24px 0;text-align:center;">No saved items yet. Generate niches, hooks, or packages and click <strong>Save</strong> to build your library.</div>`;
+    } else {
+      recentEl.innerHTML = items.slice(0, 5).map(item => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-subtle);gap:10px;">
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span class="badge badge-blue">${this.esc(item.type)}</span>
+              <span style="font-size:11px;color:var(--text-muted);">${this.esc(item.market)}</span>
+            </div>
+            <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this.esc(item.title)}</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="ExportManager.copyText(${JSON.stringify(item.fullText || item.summary)})">Copy</button>
+        </div>
+      `).join('');
+    }
+
+    this.drawDashboardChart();
+  },
+
+  drawDashboardChart() {
+    const canvas = document.getElementById('dashboardChartCanvas');
+    if (!canvas) return;
+    const parent = canvas.parentElement;
+    const dpr = window.devicePixelRatio || 1;
+    const width = parent.clientWidth || 420;
+    const height = parent.clientHeight || 230;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, width, height);
+
+    const categories = ['Niche', 'Hook', 'Video Idea', 'Complete Package'];
+    const colors = ['#3b82f6', '#8b5cf6', '#06b6d4', '#10b981'];
+    const counts = categories.map(cat => AppState.savedItems.filter(i => i.type === cat).length);
+    const maxVal = Math.max(...counts, 5);
+
+    const padLeft = 40, padRight = 20, padTop = 20, padBottom = 38;
+    const chartW = width - padLeft - padRight;
+    const chartH = height - padTop - padBottom;
+
+    // Horizontal grid lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'right';
+
+    for (let step = 0; step <= 4; step++) {
+      const y = padTop + (chartH * step) / 4;
+      const val = Math.round(maxVal * (1 - step / 4));
+      ctx.beginPath();
+      ctx.moveTo(padLeft, y);
+      ctx.lineTo(width - padRight, y);
+      ctx.stroke();
+      ctx.fillText(val, padLeft - 8, y + 4);
+    }
+
+    // Bars
+    const slotW = chartW / categories.length;
+    const barW = Math.min(48, slotW * 0.52);
+
+    categories.forEach((cat, idx) => {
+      const val = counts[idx];
+      const barH = (val / maxVal) * chartH;
+      const x = padLeft + idx * slotW + (slotW - barW) / 2;
+      const y = padTop + chartH - barH;
+
+      const grad = ctx.createLinearGradient(0, y, 0, padTop + chartH);
+      grad.addColorStop(0, colors[idx]);
+      grad.addColorStop(1, 'rgba(30, 41, 59, 0.4)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, y, barW, Math.max(barH, 4), [6, 6, 0, 0]) : ctx.rect(x, y, barW, Math.max(barH, 4));
+      ctx.fill();
+
+      // Count value above bar
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(val, x + barW / 2, y - 6);
+
+      // X-axis label
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px Inter, sans-serif';
+      const shortLabel = cat === 'Complete Package' ? 'Packages' : cat + 's';
+      ctx.fillText(shortLabel, x + barW / 2, height - 14);
+    });
+  },
+
+  /* -------------------- RENDER: NICHE DISCOVERY -------------------- */
+  renderNiches(niches, source) {
+    const container = document.getElementById('nicheResultsContainer');
+    container.innerHTML = `
+      <div class="ai-disclaimer">
+        <span><strong>Source: ${source === 'LIVE' ? 'Live AI API' : 'DEMO AI Engine'}</strong> — Competition tiers and monetization ratings are AI strategic estimates, not live platform search volumes.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        ${niches.map((n, idx) => {
+          const safePayload = this.esc(JSON.stringify({
+            type: 'Niche',
+            title: n.nicheName,
+            score: n.score.total,
+            summary: `${n.subNiche} | ${n.suggestedAngle}`,
+            fullText: `NICHE: ${n.nicheName}\nSUB-NICHE: ${n.subNiche}\nAUDIENCE: ${n.targetAudience}\nCOMPETITION: ${n.estimatedCompetition}\nTYPE: ${n.evergreenOrTrend}\nMONETIZATION: ${n.monetizationPotential}\nANGLE: ${n.suggestedAngle}\n\n10 VIDEO IDEAS:\n${n.ideas.map((id, k) => `${k + 1}. ${id}`).join('\n')}`
+          }));
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span class="badge badge-blue">${this.esc(n.evergreenOrTrend)}</span>
+                    <span class="badge badge-amber">Competition: ${this.esc(n.estimatedCompetition)}</span>
+                    <span class="badge badge-green">AI Score: ${n.score.total}/100</span>
+                  </div>
+                  <h3 style="font-size:17px;font-weight:800;">${this.esc(n.nicheName)}</h3>
+                  <div style="color:#a78bfa;font-size:12.5px;font-weight:600;margin-top:2px;">Sub-niche: ${this.esc(n.subNiche)}</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick='App.saveFromJson(this.dataset.item)' data-item="${safePayload}">Save Niche</button>
+                  <button class="btn btn-primary btn-sm" onclick='App.sendToHooks(${JSON.stringify(n.nicheName)})'>Generate Hooks →</button>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:12px;margin-bottom:14px;font-size:13px;">
+                <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;">
+                  <div style="color:var(--text-muted);font-size:11px;font-weight:700;">TARGET AUDIENCE</div>
+                  <div style="margin-top:3px;">${this.esc(n.targetAudience)}</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;">
+                  <div style="color:var(--text-muted);font-size:11px;font-weight:700;">MONETIZATION POTENTIAL (AI ESTIMATE)</div>
+                  <div style="margin-top:3px;">${this.esc(n.monetizationPotential)}</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;">
+                  <div style="color:var(--text-muted);font-size:11px;font-weight:700;">CONTENT POTENTIAL</div>
+                  <div style="margin-top:3px;">${this.esc(n.contentPotential)}</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.03);padding:12px;border-radius:8px;">
+                  <div style="color:var(--text-muted);font-size:11px;font-weight:700;">SUGGESTED CONTENT ANGLE</div>
+                  <div style="margin-top:3px;">${this.esc(n.suggestedAngle)}</div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">10 ACTIONABLE VIDEO IDEAS IN THIS NICHE:</div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${n.ideas.map((idea, iIdx) => `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--bg-input);border-radius:8px;border:1px solid var(--border-subtle);flex-wrap:wrap;">
+                      <span style="font-size:13px;"><strong>${iIdx + 1}.</strong> ${this.esc(idea)}</span>
+                      <div style="display:flex;gap:6px;">
+                        <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(idea)})'>Copy</button>
+                        <button class="btn btn-ghost btn-sm" style="color:#60a5fa;" onclick='App.sendToHooks(${JSON.stringify(idea)})'>Hooks</button>
+                        <button class="btn btn-ghost btn-sm" style="color:#c084fc;" onclick='App.sendToPackage(${JSON.stringify(idea)})'>Full Package</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${this.renderScorePanel(n.score)}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: VIRAL HOOKS -------------------- */
+  renderHooks(hooks, topic) {
+    AppState.lastGeneratedHooks = hooks;
+    document.getElementById('btnCopyAllHooks').style.display = 'inline-flex';
+    const container = document.getElementById('hookResultsContainer');
+
+    container.innerHTML = `
+      <div class="grid-2">
+        ${hooks.map((h, idx) => {
+          const saveObj = this.esc(JSON.stringify({
+            type: 'Hook',
+            title: `[${h.category}] ${h.text}`,
+            score: Math.round((h.metrics.hookStrength + h.metrics.curiosityFactor + h.metrics.emotionalImpact + h.metrics.audienceRelevance) / 4),
+            summary: h.text,
+            fullText: `CATEGORY: ${h.category}\nHOOK: ${h.text}\nTOPIC: ${topic}`
+          }));
+          return `
+            <div class="card" id="hookCard_${idx}">
+              <div class="card-header" style="margin-bottom:10px;">
+                <span class="badge badge-violet">${this.esc(h.category)}</span>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(h.text)}, "Hook copied!")'>Copy</button>
+                  <button class="btn btn-ghost btn-sm" onclick='App.regenerateSingleHook(${idx}, ${JSON.stringify(topic)}, ${JSON.stringify(h.category)})'>Regenerate</button>
+                  <button class="btn btn-ghost btn-sm" style="color:#34d399;" onclick='App.saveFromJson(this.dataset.item)' data-item="${saveObj}">Save</button>
+                </div>
+              </div>
+
+              <div style="font-size:15.5px;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.45;">
+                “${this.esc(h.text)}”
+              </div>
+
+              <div class="grid-2" style="gap:8px;">
+                <div class="score-bar-wrap">
+                  <div class="score-bar-label"><span>Hook Strength</span><strong>${h.metrics.hookStrength}%</strong></div>
+                  <div class="score-bar-track"><div class="score-bar-fill" style="width:${h.metrics.hookStrength}%;"></div></div>
+                </div>
+                <div class="score-bar-wrap">
+                  <div class="score-bar-label"><span>Curiosity Factor</span><strong>${h.metrics.curiosityFactor}%</strong></div>
+                  <div class="score-bar-track"><div class="score-bar-fill" style="width:${h.metrics.curiosityFactor}%;"></div></div>
+                </div>
+                <div class="score-bar-wrap">
+                  <div class="score-bar-label"><span>Emotional Impact</span><strong>${h.metrics.emotionalImpact}%</strong></div>
+                  <div class="score-bar-track"><div class="score-bar-fill" style="width:${h.metrics.emotionalImpact}%;"></div></div>
+                </div>
+                <div class="score-bar-wrap">
+                  <div class="score-bar-label"><span>Audience Relevance</span><strong>${h.metrics.audienceRelevance}%</strong></div>
+                  <div class="score-bar-track"><div class="score-bar-fill" style="width:${h.metrics.audienceRelevance}%;"></div></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: VIDEO IDEAS -------------------- */
+  renderVideoIdeas(ideas) {
+    const container = document.getElementById('ideaResultsContainer');
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        ${ideas.map(idea => {
+          const fullText = `TOPIC: ${idea.videoTopic}\nANGLE: ${idea.uniqueAngle}\nAUDIENCE: ${idea.targetAudience}\nHOOK: ${idea.mainHook}\nCONCEPT: ${idea.videoConcept}\nVISUAL: ${idea.suggestedVisual}\nSTORYLINE: ${idea.storyline}\nCTA: ${idea.cta}\nDURATION: ${idea.suggestedDuration}`;
+          const saveObj = this.esc(JSON.stringify({
+            type: 'Video Idea',
+            title: idea.videoTopic,
+            score: idea.score.total,
+            summary: idea.mainHook,
+            fullText
+          }));
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span class="badge badge-cyan">#${idea.index} • ${this.esc(idea.uniqueAngle)}</span>
+                    <span class="badge badge-blue">${this.esc(idea.suggestedDuration)}</span>
+                    <span class="badge badge-green">AI Score: ${idea.score.total}/100</span>
+                  </div>
+                  <h3 style="font-size:16px;font-weight:700;">${this.esc(idea.videoTopic)}</h3>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(fullText)})'>Copy</button>
+                  <button class="btn btn-secondary btn-sm" onclick='App.saveFromJson(this.dataset.item)' data-item="${saveObj}">Save</button>
+                  <button class="btn btn-primary btn-sm" onclick='App.sendToPackage(${JSON.stringify(idea.videoTopic)})'>Build Complete Package →</button>
+                </div>
+              </div>
+
+              <div class="grid-2" style="gap:10px;font-size:13px;">
+                <div><strong style="color:#93c5fd;">Main Hook (0-3s):</strong> ${this.esc(idea.mainHook)}</div>
+                <div><strong style="color:#c4b5fd;">Target Audience:</strong> ${this.esc(idea.targetAudience)}</div>
+                <div><strong style="color:var(--text-secondary);">Concept:</strong> ${this.esc(idea.videoConcept)}</div>
+                <div><strong style="color:var(--text-secondary);">Suggested Visual:</strong> ${this.esc(idea.suggestedVisual)}</div>
+                <div style="grid-column:span 2;"><strong style="color:var(--text-secondary);">Storyline:</strong> ${this.esc(idea.storyline)}</div>
+                <div style="grid-column:span 2;"><strong style="color:#34d399;">Call to Action:</strong> ${this.esc(idea.cta)}</div>
+              </div>
+
+              ${this.renderScorePanel(idea.score)}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: SEO TITLES -------------------- */
+  renderSeoTitles(seo) {
+    const container = document.getElementById('seoResultsContainer');
+    container.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">SEO Keyword & Title Blueprint</div>
+          <span class="badge badge-blue">Intent: ${this.esc(seo.searchIntent)}</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div style="background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">PRIMARY KEYWORD</div>
+            <div style="font-size:15px;font-weight:700;color:#60a5fa;margin-top:4px;">${this.esc(seo.primaryKeyword)}</div>
+          </div>
+          <div style="background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SECONDARY KEYWORDS</div>
+            <div class="hashtag-cloud">
+              ${seo.secondaryKeywords.map(k => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(k)})'>${this.esc(k)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:700;color:#34d399;margin-bottom:6px;">RECOMMENDED PRIMARY SEO TITLE</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:8px;">
+            <strong style="font-size:15px;">${this.esc(seo.mainTitle)}</strong>
+            <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(seo.mainTitle)})'>Copy Title</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">5 NATURAL SEO VARIATIONS (YOUTUBE SHORTS & TIKTOK)</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${seo.alternatives.map((t, i) => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:8px;">
+                <span><strong>${i + 1}.</strong> ${this.esc(t)}</span>
+                <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(t)})'>Copy</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: DESCRIPTIONS & CAPTIONS -------------------- */
+  renderDescriptions(desc) {
+    const container = document.getElementById('descResultsContainer');
+    container.innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">YouTube Shorts Description</div>
+            <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(desc.youtubeDescription)})'>Copy YT Description</button>
+          </div>
+          <pre style="white-space:pre-wrap;font-family:inherit;background:var(--bg-input);padding:14px;border-radius:8px;border:1px solid var(--border-subtle);font-size:13.5px;">${this.esc(desc.youtubeDescription)}</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">TikTok Caption</div>
+            <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(desc.tiktokCaption)})'>Copy TikTok Caption</button>
+          </div>
+          <pre style="white-space:pre-wrap;font-family:inherit;background:var(--bg-input);padding:14px;border-radius:8px;border:1px solid var(--border-subtle);font-size:13.5px;">${this.esc(desc.tiktokCaption)}</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Engagement Comment Question & CTA</div>
+            <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(desc.commentQuestion)})'>Copy Question</button>
+          </div>
+          <p style="margin-bottom:10px;"><strong>Comment Trigger:</strong> ${this.esc(desc.commentQuestion)}</p>
+          <p><strong>Short CTA:</strong> ${this.esc(desc.shortCta)}</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Natural SEO Keywords</div>
+            <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(desc.relevantKeywords.join(", "))})'>Copy All</button>
+          </div>
+          <div class="hashtag-cloud">
+            ${desc.relevantKeywords.map(k => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(k)})'>${this.esc(k)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: HASHTAGS -------------------- */
+  renderHashtags(tags) {
+    const allTags = [...new Set([...tags.broadGlobal, ...tags.nicheSpecific, ...tags.discovery, ...tags.recommendedTrendStyle])].join(' ');
+    const container = document.getElementById('hashtagResultsContainer');
+    container.innerHTML = `
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div class="card-title">Platform-Ready Hashtag Sets</div>
+          <button class="btn btn-primary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(allTags)}, "All hashtags copied!")'>Copy All Hashtags</button>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:var(--bg-input);padding:14px;border-radius:10px;border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#f87171;">YouTube Shorts Mix</strong>
+              <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(tags.youtubeSet.join(" "))})'>Copy YT Set</button>
+            </div>
+            <div class="hashtag-cloud">
+              ${tags.youtubeSet.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div style="background:var(--bg-input);padding:14px;border-radius:10px;border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#22d3ee;">TikTok Mix</strong>
+              <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(tags.tiktokSet.join(" "))})'>Copy TikTok Set</button>
+            </div>
+            <div class="hashtag-cloud">
+              ${tags.tiktokSet.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">A. Broad Global Hashtags</div>
+          <div class="hashtag-cloud">${tags.broadGlobal.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-title">B. Niche-Specific Hashtags</div>
+          <div class="hashtag-cloud">${tags.nicheSpecific.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div class="card-title">C. Discovery Hashtags</div>
+          <div class="hashtag-cloud">${tags.discovery.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="card-title">D. Trend-Style Hashtags</div>
+            <span class="badge badge-amber">AI Recommendation (Not Live Trend Data)</span>
+          </div>
+          <div class="hashtag-cloud">${tags.recommendedTrendStyle.map(t => `<span class="hashtag-chip" onclick='ExportManager.copyText(${JSON.stringify(t)})'>${this.esc(t)}</span>`).join('')}</div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: COMPLETE CONTENT PACKAGE -------------------- */
+  renderCompletePackage(pkg) {
+    const fullText = [
+      `=== COMPLETE SHORT-FORM CONTENT PACKAGE ===`,
+      `NICHE: ${pkg.niche} | SUB-NICHE: ${pkg.subNiche}`,
+      `VIDEO IDEA: ${pkg.videoIdea}`,
+      `TARGET AUDIENCE: ${pkg.targetAudience}`,
+      `THUMBNAIL / COVER TEXT: ${pkg.thumbnailText}`,
+      ``,
+      `MAIN HOOK (0-3s): ${pkg.mainHook}`,
+      `ALTERNATIVE HOOKS:\n${pkg.alternativeHooks.map((h, i) => `  ${i + 1}. ${h}`).join('\n')}`,
+      ``,
+      `VIDEO TITLE: ${pkg.videoTitle}`,
+      `SEO KEYWORDS: ${pkg.seoKeywords.join(', ')}`,
+      ``,
+      `YOUTUBE SHORTS DESCRIPTION:\n${pkg.youtubeDescription}`,
+      `YOUTUBE HASHTAGS: ${pkg.youtubeHashtags.join(' ')}`,
+      ``,
+      `TIKTOK CAPTION:\n${pkg.tiktokCaption}`,
+      `TIKTOK HASHTAGS: ${pkg.tiktokHashtags.join(' ')}`,
+      ``,
+      `STORYLINE:\n${pkg.storyline}`,
+      ``,
+      `SCENE-BY-SCENE BREAKDOWN:\n${pkg.scenes.map(s => `[${s.time}] ${s.label}: ${s.detail}`).join('\n')}`,
+      ``,
+      `CTA: ${pkg.cta}`,
+      `AI OPPORTUNITY SCORE: ${pkg.score.total}/100`
+    ].join('\n');
+
+    const saveObj = this.esc(JSON.stringify({
+      type: 'Complete Package',
+      title: pkg.videoTitle,
+      score: pkg.score.total,
+      summary: pkg.mainHook,
+      fullText
+    }));
+
+    const container = document.getElementById('packageResultsContainer');
+    container.innerHTML = `
+      <div class="card" style="border-color:rgba(59,130,246,0.35);">
+        <div class="card-header">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="badge badge-violet">PRODUCTION READY BLUEPRINT</span>
+              <span class="badge badge-blue">${this.esc(pkg.subNiche)}</span>
+              <span class="badge badge-green">AI Score: ${pkg.score.total}/100</span>
+            </div>
+            <h3 style="font-size:18px;font-weight:800;">${this.esc(pkg.videoTitle)}</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(fullText)}, "Complete package copied!")'>Copy Entire Package</button>
+            <button class="btn btn-primary btn-sm" onclick='App.saveFromJson(this.dataset.item)' data-item="${saveObj}">Save Package to History</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div style="background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">TARGET AUDIENCE</div>
+            <div style="font-size:13px;margin-top:4px;">${this.esc(pkg.targetAudience)}</div>
+          </div>
+          <div style="background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">SUGGESTED THUMBNAIL / COVER TEXT</div>
+            <div style="font-size:14px;font-weight:800;color:#fbbf24;margin-top:4px;">${this.esc(pkg.thumbnailText)}</div>
+          </div>
+          <div style="background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="font-size:11px;font-weight:700;color:var(--text-muted);">CALL TO ACTION (CTA)</div>
+            <div style="font-size:13px;color:#34d399;margin-top:4px;">${this.esc(pkg.cta)}</div>
+          </div>
+        </div>
+
+        <!-- Main & Alternative Hooks -->
+        <div style="margin-bottom:18px;padding:14px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:10px;">
+          <div style="font-size:11.5px;font-weight:700;color:#c4b5fd;margin-bottom:4px;">MAIN HOOK (FIRST 1–3 SECONDS)</div>
+          <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:12px;">“${this.esc(pkg.mainHook)}”</div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">ALTERNATIVE A/B TEST HOOKS:</div>
+          <ul style="padding-left:18px;color:var(--text-secondary);font-size:13px;display:flex;flex-direction:column;gap:4px;">
+            ${pkg.alternativeHooks.map(h => `<li>${this.esc(h)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Scene-by-Scene Breakdown -->
+        <div style="margin-bottom:18px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">SCENE-BY-SCENE PRODUCTION BREAKDOWN</div>
+          ${pkg.scenes.map(s => `
+            <div class="scene-step">
+              <div class="scene-time">${this.esc(s.time)}</div>
+              <div>
+                <div style="font-weight:700;font-size:13.5px;color:#fff;">${this.esc(s.label)}</div>
+                <div style="color:var(--text-secondary);font-size:13px;margin-top:2px;">${this.esc(s.detail)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Metadata & Hashtags -->
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div style="background:var(--bg-input);padding:14px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:13px;">YouTube Shorts Description & Tags</strong>
+              <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(pkg.youtubeDescription + "\n\n" + pkg.youtubeHashtags.join(" "))})'>Copy</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-secondary);white-space:pre-wrap;">${this.esc(pkg.youtubeDescription)}</p>
+            <div class="hashtag-cloud">${pkg.youtubeHashtags.map(t => `<span class="hashtag-chip">${this.esc(t)}</span>`).join('')}</div>
+          </div>
+
+          <div style="background:var(--bg-input);padding:14px;border-radius:8px;border:1px solid var(--border-subtle);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:13px;">TikTok Caption & Tags</strong>
+              <button class="btn btn-ghost btn-sm" onclick='ExportManager.copyText(${JSON.stringify(pkg.tiktokCaption + "\n" + pkg.tiktokHashtags.join(" "))})'>Copy</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-secondary);white-space:pre-wrap;">${this.esc(pkg.tiktokCaption)}</p>
+            <div class="hashtag-cloud">${pkg.tiktokHashtags.map(t => `<span class="hashtag-chip">${this.esc(t)}</span>`).join('')}</div>
+          </div>
+        </div>
+
+        ${this.renderScorePanel(pkg.score)}
+      </div>
+    `;
+  },
+
+  /* -------------------- RENDER: SAVED ITEMS LIBRARY -------------------- */
+  renderSavedList() {
+    const container = document.getElementById('savedListContainer');
+    const query = (document.getElementById('savedSearchInput')?.value || '').toLowerCase().trim();
+    const typeFilter = document.getElementById('savedTypeFilter')?.value || 'ALL';
+    const favFilter = document.getElementById('savedFavFilter')?.value || 'ALL';
+
+    const filtered = AppState.savedItems.filter(item => {
+      if (typeFilter !== 'ALL' && item.type !== typeFilter) return false;
+      if (favFilter === 'FAV_ONLY' && !item.favorite) return false;
+      if (query) {
+        const hay = `${item.title} ${item.summary} ${item.fullText} ${item.market} ${item.language}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>No Matching Saved Ideas</h3>
+          <p>Save any generated Niche, Hook, Video Idea, or Complete Package to store it permanently in your browser and export to CSV or TXT.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        ${filtered.map(item => `
+          <div class="card">
+            <div class="card-header" style="margin-bottom:8px;">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="badge badge-blue">${this.esc(item.type)}</span>
+                  <span class="badge badge-violet">${this.esc(item.market)} • ${this.esc(item.language)}</span>
+                  ${item.score ? `<span class="badge badge-green">AI Score: ${item.score}/100</span>` : ''}
+                  <span style="font-size:11px;color:var(--text-muted);">${new Date(item.createdAt).toLocaleDateString()}</span>
+                </div>
+                <h4 style="font-size:15px;font-weight:700;">${this.esc(item.title)}</h4>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" style="color:${item.favorite ? '#fbbf24' : 'var(--text-secondary)'};font-size:15px;" onclick="StorageManager.toggleFavorite('${item.id}')" title="Toggle Favorite">
+                  ${item.favorite ? '★' : '☆'}
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick='ExportManager.copyText(${JSON.stringify(item.fullText || item.summary)})'>Copy</button>
+                <button class="btn btn-danger btn-sm" onclick="StorageManager.deleteItem('${item.id}')">Delete</button>
+              </div>
+            </div>
+            <pre style="white-space:pre-wrap;font-family:inherit;font-size:12.5px;color:var(--text-secondary);background:var(--bg-input);padding:10px 12px;border-radius:8px;max-height:180px;overflow-y:auto;">${this.esc(item.fullText || item.summary)}</pre>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+};
+
+/* ----------------------------------------------------------------------------
+   7. MAIN APPLICATION CONTROLLER & EVENT WIRING
+   ---------------------------------------------------------------------------- */
+const App = {
+  init() {
+    StorageManager.init();
+    this.syncControlsFromState();
+    this.bindEvents();
+    UIRenderer.updateAIStatusUI();
+    UIRenderer.updateBadgesAndDashboard();
+    UIRenderer.renderSavedList();
+    window.addEventListener('resize', () => {
+      if (AppState.currentView === 'dashboard') UIRenderer.drawDashboardChart();
+    });
+  },
+
+  syncControlsFromState() {
+    const mSel = document.getElementById('globalMarketSelect');
+    const cInp = document.getElementById('globalCustomCountryInput');
+    const lSel = document.getElementById('globalLangSelect');
+
+    mSel.value = AppState.market;
+    cInp.value = AppState.customCountry;
+    cInp.style.display = AppState.market === 'Custom Country' ? 'inline-block' : 'none';
+    lSel.value = AppState.language;
+
+    document.getElementById('cfgEngineMode').value = AppState.settings.mode;
+    document.getElementById('cfgApiEndpoint').value = AppState.settings.endpoint;
+    document.getElementById('cfgApiKey').value = AppState.settings.apiKey;
+    document.getElementById('cfgModelName').value = AppState.settings.model;
+  },
+
+  navigate(viewId) {
+    AppState.currentView = viewId;
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewId);
+    });
+    document.querySelectorAll('.view-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === `view-${viewId}`);
+    });
+
+    const [title, subtitle] = UIRenderer.viewMeta[viewId] || ['Workspace', ''];
+    document.getElementById('headerViewTitle').textContent = title;
+    document.getElementById('headerViewSubtitle').textContent = subtitle;
+
+    // Close mobile sidebar if open
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarBackdrop').classList.remove('open');
+
+    if (viewId === 'dashboard') {
+      UIRenderer.updateBadgesAndDashboard();
+    } else if (viewId === 'saved-ideas') {
+      UIRenderer.renderSavedList();
+    }
+  },
+
+  sendToHooks(topic) {
+    document.getElementById('hookTopicInput').value = topic;
+    this.navigate('hook-generator');
+    document.getElementById('btnGenerateHooks').click();
+  },
+
+  sendToPackage(topic) {
+    document.getElementById('pkgTopicInput').value = topic;
+    this.navigate('complete-package');
+    document.getElementById('btnGeneratePackage').click();
+  },
+
+  saveFromJson(jsonStr) {
+    try {
+      const obj = JSON.parse(jsonStr);
+      StorageManager.addItem(obj);
+    } catch (e) {
+      UIRenderer.toast('Could not save item.', 'error');
+    }
+  },
+
+  async regenerateSingleHook(index, topic, category) {
+    const fresh = DemoGenerator.generateHooks(topic + ' #' + Math.floor(Math.random() * 999), category, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage());
+    if (fresh && fresh.length && AppState.lastGeneratedHooks[index]) {
+      AppState.lastGeneratedHooks[index] = {
+        ...fresh[0],
+        text: fresh[0].text.replace(/\s#\d+/, '')
+      };
+      UIRenderer.renderHooks(AppState.lastGeneratedHooks, topic);
+      UIRenderer.toast('Hook regenerated!', 'success');
+    }
+  },
+
+  bindEvents() {
+    // Sidebar Navigation
+    document.querySelectorAll('#sidebarNav .nav-item').forEach(btn => {
+      btn.addEventListener('click', () => this.navigate(btn.dataset.view));
+    });
+
+    // Mobile Sidebar Drawer
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarBackdrop').classList.add('open');
+    });
+    document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('open');
+    });
+
+    // AI Status Badge shortcut to Settings
+    document.getElementById('aiStatusBadge').addEventListener('click', () => this.navigate('settings'));
+
+    // Global Market & Language Controls
+    document.getElementById('globalMarketSelect').addEventListener('change', (e) => {
+      AppState.market = e.target.value;
+      const customInp = document.getElementById('globalCustomCountryInput');
+      customInp.style.display = AppState.market === 'Custom Country' ? 'inline-block' : 'none';
+      if (AppState.market === 'Custom Country') customInp.focus();
+      StorageManager.saveGlobalPrefs();
+    });
+
+    document.getElementById('globalCustomCountryInput').addEventListener('input', (e) => {
+      AppState.customCountry = e.target.value;
+      StorageManager.saveGlobalPrefs();
+    });
+
+    document.getElementById('globalLangSelect').addEventListener('change', (e) => {
+      AppState.language = e.target.value;
+      StorageManager.saveGlobalPrefs();
+    });
+
+    // Niche Discovery Custom Input Toggle
+    document.getElementById('ndCategory').addEventListener('change', (e) => {
+      document.getElementById('ndCustomNicheGroup').style.display =
+        e.target.value === 'Other / Custom Niche' ? 'flex' : 'none';
+    });
+
+    // 1. Generate Niches
+    document.getElementById('btnGenerateNiches').addEventListener('click', async () => {
+      const category = document.getElementById('ndCategory').value;
+      const customNiche = document.getElementById('ndCustomNicheInput').value.trim();
+      if (category === 'Other / Custom Niche' && !customNiche) {
+        UIRenderer.toast('Please enter your custom niche topic.', 'warning');
+        document.getElementById('ndCustomNicheInput').focus();
+        return;
+      }
+      const params = {
+        category,
+        customNiche,
+        competition: document.getElementById('ndCompetition').value,
+        format: document.getElementById('ndFormat').value,
+        duration: document.getElementById('ndDuration').value,
+        style: document.getElementById('ndStyle').value,
+        market: AppState.getEffectiveMarket(),
+        language: AppState.getEffectiveLanguage()
+      };
+      const container = document.getElementById('nicheResultsContainer');
+      UIRenderer.renderLoader(container, 'Analyzing Global Niches & Generating 40 Video Ideas...');
+      const res = await AIEngine.runTask('NICHE_DISCOVERY', params, () => DemoGenerator.generateNiches(params));
+      UIRenderer.renderNiches(res.data, res.source);
+    });
+
+    // 2. Generate Viral Hooks
+    document.getElementById('btnGenerateHooks').addEventListener('click', async () => {
+      const topic = document.getElementById('hookTopicInput').value.trim();
+      if (!topic) {
+        UIRenderer.toast('Please enter a video topic or niche first.', 'warning');
+        document.getElementById('hookTopicInput').focus();
+        return;
+      }
+      const filterCategory = document.getElementById('hookCategoryFilter').value;
+      const container = document.getElementById('hookResultsContainer');
+      UIRenderer.renderLoader(container, 'Engineering 20 High-Retention Hooks...');
+      const res = await AIEngine.runTask('VIRAL_HOOKS', { topic, filterCategory }, () =>
+        DemoGenerator.generateHooks(topic, filterCategory, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderHooks(res.data, topic);
+    });
+
+    document.getElementById('btnCopyAllHooks').addEventListener('click', () => {
+      if (!AppState.lastGeneratedHooks.length) return;
+      const text = AppState.lastGeneratedHooks.map((h, i) => `${i + 1}. [${h.category}] ${h.text}`).join('\n');
+      ExportManager.copyText(text, 'Copied all 20 hooks!');
+    });
+
+    // 3. Generate Video Ideas Batch
+    document.getElementById('btnGenerateIdeas').addEventListener('click', async () => {
+      const niche = document.getElementById('ideaNicheInput').value.trim();
+      if (!niche) {
+        UIRenderer.toast('Please enter a niche or theme first.', 'warning');
+        document.getElementById('ideaNicheInput').focus();
+        return;
+      }
+      const count = parseInt(document.getElementById('ideaCountSelect').value, 10) || 10;
+      const container = document.getElementById('ideaResultsContainer');
+      UIRenderer.renderLoader(container, `Generating ${count} Structured Short-Form Ideas...`);
+      const res = await AIEngine.runTask('VIDEO_IDEAS', { niche, count }, () =>
+        DemoGenerator.generateVideoIdeas(niche, count, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderVideoIdeas(res.data);
+    });
+
+    // 4. Generate SEO Titles
+    document.getElementById('btnGenerateSeo').addEventListener('click', async () => {
+      const topic = document.getElementById('seoTopicInput').value.trim();
+      if (!topic) {
+        UIRenderer.toast('Please enter a video topic first.', 'warning');
+        document.getElementById('seoTopicInput').focus();
+        return;
+      }
+      const kw = document.getElementById('seoKeywordInput').value.trim();
+      const container = document.getElementById('seoResultsContainer');
+      UIRenderer.renderLoader(container, 'Optimizing Global Search Titles...');
+      const res = await AIEngine.runTask('SEO_TITLES', { topic, kw }, () =>
+        DemoGenerator.generateSeoTitles(topic, kw, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderSeoTitles(res.data);
+    });
+
+    // 5. Generate Descriptions & Captions
+    document.getElementById('btnGenerateDesc').addEventListener('click', async () => {
+      const topic = document.getElementById('descTopicInput').value.trim();
+      if (!topic) {
+        UIRenderer.toast('Please enter a video title or topic first.', 'warning');
+        document.getElementById('descTopicInput').focus();
+        return;
+      }
+      const tone = document.getElementById('descToneSelect').value;
+      const container = document.getElementById('descResultsContainer');
+      UIRenderer.renderLoader(container, 'Crafting Platform-Native Metadata...');
+      const res = await AIEngine.runTask('DESCRIPTIONS', { topic, tone }, () =>
+        DemoGenerator.generateDescriptions(topic, tone, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderDescriptions(res.data);
+    });
+
+    // 6. Generate Hashtags
+    document.getElementById('btnGenerateHashtags').addEventListener('click', async () => {
+      const topic = document.getElementById('hashTopicInput').value.trim();
+      if (!topic) {
+        UIRenderer.toast('Please enter a niche or keyword first.', 'warning');
+        document.getElementById('hashTopicInput').focus();
+        return;
+      }
+      const container = document.getElementById('hashtagResultsContainer');
+      UIRenderer.renderLoader(container, 'Clustering Global Discovery Hashtags...');
+      const res = await AIEngine.runTask('HASHTAGS', { topic }, () =>
+        DemoGenerator.generateHashtags(topic, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderHashtags(res.data);
+    });
+
+    // 7. Generate Complete Content Package
+    document.getElementById('btnGeneratePackage').addEventListener('click', async () => {
+      const topic = document.getElementById('pkgTopicInput').value.trim();
+      if (!topic) {
+        UIRenderer.toast('Please enter a niche or video idea to build a package.', 'warning');
+        document.getElementById('pkgTopicInput').focus();
+        return;
+      }
+      const format = document.getElementById('pkgFormatSelect').value;
+      const container = document.getElementById('packageResultsContainer');
+      UIRenderer.renderLoader(container, 'Building Complete End-to-End Production Blueprint...');
+      const res = await AIEngine.runTask('COMPLETE_PACKAGE', { topic, format }, () =>
+        DemoGenerator.generateCompletePackage(topic, format, AppState.getEffectiveMarket(), AppState.getEffectiveLanguage())
+      );
+      UIRenderer.renderCompletePackage(res.data);
+    });
+
+    // 8. Saved Library Filters & Exports
+    document.getElementById('savedSearchInput').addEventListener('input', () => UIRenderer.renderSavedList());
+    document.getElementById('savedTypeFilter').addEventListener('change', () => UIRenderer.renderSavedList());
+    document.getElementById('savedFavFilter').addEventListener('change', () => UIRenderer.renderSavedList());
+
+    document.getElementById('btnCopyAllSaved').addEventListener('click', () => {
+      if (!AppState.savedItems.length) {
+        UIRenderer.toast('No saved items to copy.', 'warning');
+        return;
+      }
+      const all = AppState.savedItems.map((i, idx) => `${idx + 1}. [${i.type}] ${i.title}\n${i.fullText || i.summary}`).join('\n\n---\n\n');
+      ExportManager.copyText(all, 'Copied all saved content!');
+    });
+
+    document.getElementById('btnExportCSV').addEventListener('click', () => ExportManager.exportSavedCSV());
+    document.getElementById('btnExportTXT').addEventListener('click', () => ExportManager.exportSavedTXT());
+
+    document.getElementById('btnClearSaved').addEventListener('click', () => {
+      if (!AppState.savedItems.length) return;
+      UIRenderer.confirmDialog(
+        'Clear All Saved Ideas?',
+        'This will permanently delete all saved items from your browser LocalStorage.',
+        () => StorageManager.clearAll()
+      );
+    });
+
+    // 9. Settings Configuration
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      const mode = document.getElementById('cfgEngineMode').value;
+      const endpoint = document.getElementById('cfgApiEndpoint').value.trim();
+      const apiKey = document.getElementById('cfgApiKey').value.trim();
+      const model = document.getElementById('cfgModelName').value.trim() || 'gpt-4o-mini';
+
+      if (mode === 'live' && !endpoint) {
+        UIRenderer.toast('Please enter an API Endpoint or Proxy URL for Live Mode.', 'warning');
+        return;
+      }
+
+      AppState.settings = { mode, endpoint, apiKey, model };
+      StorageManager.saveSettings();
+      UIRenderer.toast('Settings saved successfully!', 'success');
+    });
+
+    document.getElementById('btnResetSettings').addEventListener('click', () => {
+      AppState.settings = { mode: 'demo', endpoint: '', apiKey: '', model: 'gpt-4o-mini' };
+      StorageManager.saveSettings();
+      this.syncControlsFromState();
+      UIRenderer.toast('Reset to Transparent Demo Mode.', 'info');
+    });
+
+    document.getElementById('btnTestConnection').addEventListener('click', async () => {
+      const endpoint = document.getElementById('cfgApiEndpoint').value.trim();
+      if (!endpoint) {
+        UIRenderer.toast('Enter an API Endpoint or Proxy URL first to test.', 'warning');
+        return;
+      }
+      UIRenderer.toast('Testing endpoint reachability...', 'info');
+      try {
+        const res = await fetch(endpoint, { method: 'OPTIONS' });
+        UIRenderer.toast(`Endpoint responded (HTTP ${res.status}). Save configuration to enable Live Mode.`, 'success');
+      } catch (e) {
+        UIRenderer.toast('Could not reach endpoint (CORS or network error). Check URL or use a Backend Proxy.', 'error');
+      }
+    });
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
